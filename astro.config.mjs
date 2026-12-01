@@ -1,7 +1,6 @@
 // @ts-check
 import { defineSumaqSite } from '@sumaq/site-kit/config';
 import devtoolsJson from 'vite-plugin-devtools-json';
-import { qrcode } from 'vite-plugin-qrcode';
 
 /**
  * Los idiomas los dicta sumaq-app por variables de Actions, no este fichero.
@@ -31,6 +30,6 @@ export default defineSumaqSite({
 		domains: [],
 	},
 	vite: {
-		plugins: [qrcode(), devtoolsJson()],
+		plugins: [devtoolsJson()],
 	},
 });
