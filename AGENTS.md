@@ -92,6 +92,10 @@ así que la sección tiene que quedar bien también sin él.
   crece solo con `vw`: su tamaño se limita para que la palabra más larga quepa en su columna
   (`Heading fit` del kit, desde la 1.6.0, como en `src/sections/Hero.astro`: el tamaño del diseño
   va en `--fit-max`, no en `font-size`, y el contenedor lleva `container-type: inline-size`).
+  Si una palabra se corta, es por una sílaba correcta y con guion: `Heading` (kit ≥ 1.7.0) marca
+  las sílabas del idioma de la página; un titular escrito a mano usa `hyphenate(texto, lang)` de
+  `@sumaq/site-kit/typography`. El guion automático solo no basta: Safari no lo aplica a palabras
+  con mayúscula.
 
 ## Versiones y lockfile
 
