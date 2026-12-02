@@ -41,7 +41,9 @@ Qué átomos hay lo dice el README del kit; sus props, derivadas del código, es
 
 1. `schema/page.<nombre>.yaml`: el contrato. Identificadores (`name`) en inglés, etiquetas
    (`label`) en el idioma de la clienta. Marca `required: true` en todo campo sin el cual la página
-   queda rota.
+   queda rota. Cada sección es una clave propia del schema, en el orden de la página (como
+   `services` y `contact` en `page.index.yaml`); no se envuelven en un `sections.blocks`. Una lista
+   de textos cortos (≤ 30 caracteres) lleva `list: { display: inline }`.
 2. `content/<nombre>.json`: los datos, con la misma forma.
 3. `src/sections/<Bloque>.astro`: una sección por bloque nuevo, compuesta con átomos.
 4. `src/pages/<nombre>.astro`: importa las secciones y les pasa su rama del JSON.
@@ -80,6 +82,16 @@ así que la sección tiene que quedar bien también sin él.
 - **Tokens del sitio**: `:root` en `global.css`. El kit espera al menos `--color-text`,
   `--color-bg`, `--color-muted` y `--color-accent`.
 - **Diseño**: `site.css`, CSS plano. Sin Tailwind ni DaisyUI.
+- **Código en inglés**: clases, custom properties, ids, keyframes, variables y funciones de JS y
+  sus comentarios, aunque el sitio esté en alemán o en español (`.hero__line`, no `.hero__zeile`;
+  `--color-primary`, no `--rot`). El idioma del sitio está en el contenido y en los `label`.
+- **Tokens por función, no por color**: `--color-primary`, `--color-accent`, `--color-text`,
+  `--color-bg`, `--color-surface`, `--color-inverse-*` (nunca `--color-red` ni `--olive`): si la
+  paleta cambia, los nombres siguen valiendo.
+- **Titulares**: ninguno parte una palabra a media letra en ningún ancho. Un titular grande no
+  crece solo con `vw`: su tamaño se limita para que la palabra más larga quepa en su columna
+  (`Heading fit` del kit cuando la versión instalada lo traiga; si no, el mismo cálculo en la
+  sección con `--longest-word`).
 
 ## Versiones y lockfile
 
