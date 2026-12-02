@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@sumaq/site-kit':
-        specifier: 1.5.1
-        version: 1.5.1(astro@7.4.13(@types/node@24.19.4)(yaml@2.9.1))(sharp@0.35.6(@types/node@24.19.4))
+        specifier: 1.6.0
+        version: 1.6.0(astro@7.4.13(@types/node@24.19.4)(yaml@2.9.1))(sharp@0.35.6(@types/node@24.19.4))
       astro:
         specifier: 7.4.13
         version: 7.4.13(@types/node@24.19.4)(yaml@2.9.1)
@@ -666,8 +666,8 @@ packages:
     resolution: {integrity: sha512-KwkCF9I7w+BzYxAImeAye9rF7WDbOzJTwCqlTRq0fgyGhTJqYH+wb0YV4hJC6YOM/EL5jUILzDKrPtyWLFKtgQ==}
     engines: {node: '>=24'}
 
-  '@sumaq/site-kit@1.5.1':
-    resolution: {integrity: sha512-q9Nx1R0REr9M7bDZIswAnpp7X8KToMGsyvGXvEYpEEvOQE0xTbVG1WcZzAoQ5mrRX5Kfa+f5ot8/MKkBqYrJpg==}
+  '@sumaq/site-kit@1.6.0':
+    resolution: {integrity: sha512-p4/lGgbMELP7fgbcZsKAWaxcu8asXFpdoDjUlVn7vh+PaWSEQAitpDWbEc8nUe+xcjS4pdO+6hstCiupBacOxw==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -1197,8 +1197,8 @@ packages:
     resolution: {integrity: sha512-imjLsVHgPuWhvpU3P+zOekvMYqnel7QmKsFC4Sn0fCuAvaaalBsxwKEsrU8Ko5BdFnZA6Go/8a0RzahS634UgA==}
     engines: {node: '>=20'}
 
-  sisteransi@2.0.0:
-    resolution: {integrity: sha512-2WCqLdt12eN6ehLI50S2/ZxoowXU3DD1KVPRyVP0WEsFahrGZZmCdq1K59qjJljMRIDTwx1D9YaRK+hDneBUMg==}
+  sisteransi@2.0.1:
+    resolution: {integrity: sha512-Xeg0ma58PRiVJnAZKotI4Re8LKcjRIvle3ynYviPguyb7NVYgMqnhCf0zQxxkKj26vxL0ZPsC9cicDyRDeZbwA==}
     engines: {node: '>=20'}
 
   sitemap@9.0.1:
@@ -1619,14 +1619,14 @@ snapshots:
     dependencies:
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
-      sisteransi: 2.0.0
+      sisteransi: 2.0.1
 
   '@clack/prompts@1.9.0':
     dependencies:
       '@clack/core': 1.6.0
       fast-string-width: 3.0.2
       fast-wrap-ansi: 0.2.2
-      sisteransi: 2.0.0
+      sisteransi: 2.0.1
 
   '@emnapi/core@1.11.1':
     dependencies:
@@ -1959,7 +1959,7 @@ snapshots:
     dependencies:
       yaml: 2.9.0
 
-  '@sumaq/site-kit@1.5.1(astro@7.4.13(@types/node@24.19.4)(yaml@2.9.1))(sharp@0.35.6(@types/node@24.19.4))':
+  '@sumaq/site-kit@1.6.0(astro@7.4.13(@types/node@24.19.4)(yaml@2.9.1))(sharp@0.35.6(@types/node@24.19.4))':
     dependencies:
       '@astrojs/sitemap': 3.7.3
       '@sumaq/cms-schema': 0.9.0
@@ -2588,7 +2588,7 @@ snapshots:
       '@shikijs/vscode-textmate': 10.1.0
       '@types/hast': 3.0.5
 
-  sisteransi@2.0.0: {}
+  sisteransi@2.0.1: {}
 
   sitemap@9.0.1:
     dependencies:

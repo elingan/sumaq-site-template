@@ -90,8 +90,8 @@ así que la sección tiene que quedar bien también sin él.
   paleta cambia, los nombres siguen valiendo.
 - **Titulares**: ninguno parte una palabra a media letra en ningún ancho. Un titular grande no
   crece solo con `vw`: su tamaño se limita para que la palabra más larga quepa en su columna
-  (`Heading fit` del kit cuando la versión instalada lo traiga; si no, el mismo cálculo en la
-  sección con `--longest-word`).
+  (`Heading fit` del kit, desde la 1.6.0, como en `src/sections/Hero.astro`: el tamaño del diseño
+  va en `--fit-max`, no en `font-size`, y el contenedor lleva `container-type: inline-size`).
 
 ## Versiones y lockfile
 
