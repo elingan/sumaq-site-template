@@ -218,8 +218,6 @@
 	font-family: var(--font-heading);
 	/* Design size; `fit` caps it so the longest word fits the column. */
 	--fit-max: clamp(2.25rem, 6vw, 3.75rem);
-	/* `fit` already makes every word fit; auto hyphens would split them to balance lines. */
-	hyphens: manual;
 	line-height: 1.1;
 	margin-bottom: var(--space-sm);
 }
