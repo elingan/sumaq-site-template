@@ -202,6 +202,8 @@
 .sq-hero__content {
 	position: relative;
 	max-width: 42rem;
+	/* The title's fit size is measured against this column. */
+	container-type: inline-size;
 }
 
 .sq-eyebrow {
@@ -214,7 +216,8 @@
 
 .sq-hero__title {
 	font-family: var(--font-heading);
-	font-size: clamp(2.25rem, 6vw, 3.75rem);
+	/* Design size; `fit` caps it so the longest word fits the column. */
+	--fit-max: clamp(2.25rem, 6vw, 3.75rem);
 	line-height: 1.1;
 	margin-bottom: var(--space-sm);
 }
