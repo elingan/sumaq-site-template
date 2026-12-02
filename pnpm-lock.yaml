@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@sumaq/site-kit':
-        specifier: 1.6.2
-        version: 1.6.2(astro@7.4.13(@types/node@24.19.4)(yaml@2.9.1))(sharp@0.35.6(@types/node@24.19.4))
+        specifier: 1.7.0
+        version: 1.7.0(astro@7.4.13(@types/node@24.19.4)(yaml@2.9.1))(sharp@0.35.6(@types/node@24.19.4))
       astro:
         specifier: 7.4.13
         version: 7.4.13(@types/node@24.19.4)(yaml@2.9.1)
@@ -666,8 +666,8 @@ packages:
     resolution: {integrity: sha512-KwkCF9I7w+BzYxAImeAye9rF7WDbOzJTwCqlTRq0fgyGhTJqYH+wb0YV4hJC6YOM/EL5jUILzDKrPtyWLFKtgQ==}
     engines: {node: '>=24'}
 
-  '@sumaq/site-kit@1.6.2':
-    resolution: {integrity: sha512-YdpbQsUC0/mvwtP1eXBaWB99GqS4k34V3ReKPMexufh7Hl6dh7AjcugE2uaYb/plFwnsAohvbHvh0Xe43XptKQ==}
+  '@sumaq/site-kit@1.7.0':
+    resolution: {integrity: sha512-cnO+QViT1nOAvBrygMuoNYMMOU0/d1+DuuSHAex/axWftBkPoa7u1tNnf/H9bKqy5KfHg5uAUMpjLl1MmL6tkA==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -919,6 +919,9 @@ packages:
 
   http-cache-semantics@4.3.0:
     resolution: {integrity: sha512-M5t5LlJpS1UHMjvwRQVdFHvPISGeLAxNcrWuJkeGh0KxsqCHZ1O3NXZU/8x7cD0BDcGW8kapxMKTvwlqrNkHkA==}
+
+  hyphen@1.14.1:
+    resolution: {integrity: sha512-kvL8xYl5QMTh+LwohVN72ciOxC0OEV79IPdJSTwEXok9y9QHebXGdFgrED4sWfiax/ODx++CAMk3hMy4XPJPOw==}
 
   iron-webcrypto@1.2.1:
     resolution: {integrity: sha512-feOM6FaSr6rEABp/eDfVseKyTMDt+KGpeB35SkVn9Tyn0CqvVsY3EwI0v5i8nMHyJnzCIQf7nsy3p41TPkJZhg==}
@@ -1959,12 +1962,13 @@ snapshots:
     dependencies:
       yaml: 2.9.0
 
-  '@sumaq/site-kit@1.6.2(astro@7.4.13(@types/node@24.19.4)(yaml@2.9.1))(sharp@0.35.6(@types/node@24.19.4))':
+  '@sumaq/site-kit@1.7.0(astro@7.4.13(@types/node@24.19.4)(yaml@2.9.1))(sharp@0.35.6(@types/node@24.19.4))':
     dependencies:
       '@astrojs/sitemap': 3.7.3
       '@sumaq/cms-schema': 0.9.0
       altcha: 3.4.0
       astro: 7.4.13(@types/node@24.19.4)(yaml@2.9.1)
+      hyphen: 1.14.1
       marked: 18.0.11
       sharp: 0.35.6(@types/node@24.19.4)
 
@@ -2281,6 +2285,8 @@ snapshots:
   html-void-elements@3.0.0: {}
 
   http-cache-semantics@4.3.0: {}
+
+  hyphen@1.14.1: {}
 
   iron-webcrypto@1.2.1: {}
 
