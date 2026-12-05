@@ -121,6 +121,9 @@ footer:
           label: Link
           type: url
           required: true
+    - name: hideCredit
+      label: "Hinweis „Erstellt mit Sumaq“ ausblenden"
+      type: boolean
 
 hero:
   label: Hero
