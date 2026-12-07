@@ -26,6 +26,7 @@
     "copyrightPrefix": "© 2026 Praxis Musterfrau.",
     "copyrightSuffix": "Alle Rechte vorbehalten.",
     "toTopLabel": "Nach oben",
+    "hideCredit": true,
     "navLinks": [
       { "label": "Startseite", "href": "/" },
       { "label": "Leistungen", "href": "/#services" }
