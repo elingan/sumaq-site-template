@@ -74,6 +74,11 @@
 #                        mientras el admin tenga el formulario activado; sin ella
 #                        el formulario no se pinta. Apagarlo en la app lo quita del
 #                        sitio en el siguiente build.
+#   SITE_REVIEW_ORIGIN   (repo) origen de sumaq-app para «Pedir cambios»: el layout
+#                        del kit emite un cargador inerte que solo pide el puente
+#                        de la App cuando la App abre la web con `#review=…`. La
+#                        escribe la app en todos los sitios; sin ella no se emite
+#                        nada y el dueño no puede marcar elementos de la web.
 #
 # Las de repo tienen que ser de repo: identifican a un sitio concreto, y
 # puestas en la organización le pondrían a los ~100 los datos del primero.
@@ -135,6 +140,7 @@ jobs:
           ANALYTICS_KEY_VAR: ${{ vars.SITE_ANALYTICS_KEY }}
           ANALYTICS_ORIGIN_VAR: ${{ vars.SITE_ANALYTICS_ORIGIN }}
           FORMS_ORIGIN_VAR: ${{ vars.SITE_FORMS_ORIGIN }}
+          REVIEW_ORIGIN_VAR: ${{ vars.SITE_REVIEW_ORIGIN }}
         run: |
           set -euo pipefail
           slug="${SLUG_VAR}"
@@ -228,6 +234,14 @@ jobs:
             exit 1
           fi
 
+          # El origen de sumaq-app para «Pedir cambios». Misma comprobación: acaba
+          # en el HTML y de ahí se pide un script.
+          review_origin="${REVIEW_ORIGIN_VAR:-}"
+          if [[ -n "$review_origin" ]] && ! [[ "$review_origin" =~ ^https?://[a-z0-9.-]+(:[0-9]+)?$ ]]; then
+            echo "SITE_REVIEW_ORIGIN inválido: '${review_origin}'" >&2
+            exit 1
+          fi
+
           {
             echo "SLUG=${slug}"
             echo "DOMAIN=${domain}"
@@ -236,6 +250,7 @@ jobs:
             echo "SITE_LOCALE=${locale}"
             echo "SITE_LOCALES=${locales}"
             echo "FORMS_ORIGIN=${forms_origin}"
+            echo "REVIEW_ORIGIN=${review_origin}"
           } >> "$GITHUB_ENV"
 
           echo "Slug ${slug} · dominio ${domain} · destino ${target} · idioma ${locale}${locales:+ (+${locales})}"
@@ -248,6 +263,11 @@ jobs:
             echo "Formulario de contacto: envía a ${forms_origin}"
           else
             echo "Formulario de contacto: sin SITE_FORMS_ORIGIN, no se publica"
+          fi
+          if [[ -n "$review_origin" ]]; then
+            echo "Pedir cambios: cargador contra ${review_origin}"
+          else
+            echo "Pedir cambios: sin SITE_REVIEW_ORIGIN, la web no carga el puente de la App"
           fi
 
       # act_runner levanta un contenedor node:24-bookworm nuevo por cada job
@@ -312,6 +332,8 @@ jobs:
           # paso de arriba, ya validadas; sin cualquiera de ellas no se pinta.
           PUBLIC_FORMS_ORIGIN: ${{ env.FORMS_ORIGIN }}
           PUBLIC_FORMS_SITE: ${{ env.SLUG }}
+          # «Pedir cambios»: el layout del kit emite el cargador solo con origen.
+          PUBLIC_REVIEW_ORIGIN: ${{ env.REVIEW_ORIGIN }}
         run: pnpm build
 
       - name: Comprobar que hay build
