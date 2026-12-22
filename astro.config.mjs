@@ -26,6 +26,14 @@ export default defineSumaqSite({
 		extraLocales.length > 0
 			? { defaultLocale, locales: [defaultLocale, ...extraLocales] }
 			: undefined,
+	// Una fuente propia va aquí, nunca con un `<link>` a Google: Astro la descarga
+	// en el build y la sirve el propio sitio. Tres pasos:
+	//   1. aquí, con `import { fontProviders } from 'astro/config'`:
+	//        fonts: [{ provider: fontProviders.google(), name: 'Marcellus',
+	//          cssVariable: '--font-marcellus', weights: [400], styles: ['normal'] }],
+	//   2. en `src/layouts/Base.astro`: `<Font cssVariable="--font-marcellus" slot="head" />`
+	//      (de `astro:assets`). La 404 del kit la carga sola;
+	//   3. en `global.css`: `--font-heading: var(--font-marcellus), serif`.
 	image: {
 		domains: [],
 	},

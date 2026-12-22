@@ -1,12 +1,16 @@
 ---
 /**
  * Base del sitio: envuelve el layout del kit y le da lo que es propio de este
- * repo — el CSS y los valores por defecto de cabecera y pie.
+ * repo — el CSS, la marca y los valores por defecto de cabecera y pie.
  *
  * La cascada: `content/index.json` define header y footer una sola vez; cada
  * página puede sobrescribirlos pasando sus propios `header` / `footer`.
+ *
+ * La marca es `src/ui/Brand.astro`, la misma que pinta la 404. El kit solo usa
+ * el slot `brand-name` si no recibe una imagen, así que `logo` no se le pasa.
  */
 import { Base as KitBase } from '@sumaq/site-kit';
+import Brand from '../ui/Brand.astro';
 import '../styles/global.css';
 import defaults from '../../content/index.json';
 
@@ -19,9 +23,11 @@ interface Props {
 const { seo = {}, header: headerOverride, footer: footerOverride } = Astro.props;
 const header = { ...defaults.header, ...headerOverride };
 const footer = { ...defaults.footer, ...footerOverride };
-const chrome: any = { seo, header, footer, logo: header.logo };
+const { logo: _logo, ...kitHeader } = header;
+const chrome: any = { seo, header: kitHeader, footer };
 ---
 
 <KitBase {...chrome}>
+	<Brand slot="brand-name" />
 	<slot />
 </KitBase>

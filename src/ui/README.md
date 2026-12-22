@@ -18,11 +18,10 @@ Reglas:
   repo: se extiende por props o slot, o se envuelve aquí (R6).
 - Si falta un átomo, se escribe en `src/sections/` o aquí. Si un segundo sitio lo necesita, se propone
   subirlo al kit.
-- Carpeta vacía es lo normal: la mayoría de los sitios no la necesitan.
+- Pocos envoltorios es lo normal: la mayoría de los sitios solo tiene `Brand.astro`.
 
-## `Brand.astro`: la marca en la página 404
+## `Brand.astro`: la marca, en la cabecera y en la 404
 
-La 404 común la pone el kit. Si existe `src/ui/Brand.astro`, su cabecera lo pinta centrado; si no,
-sale `header.logo` o el nombre. Solo hace falta cuando la cabecera del sitio pinta la marca de otra
-forma (un SVG en línea, imagen y nombre juntos). Lleva solo la marca, sin enlace: el enlace a la
-portada lo pone la 404.
+Pinta el logo y el nombre, sin enlace. Lo usan la cabecera (`src/layouts/Base.astro`) y la página 404
+común del kit, que lo busca en esta ruta: si la marca cambia, cambia aquí y se ve igual en las dos.
+No se borra ni se mueve. Un sitio con una cabecera propia también lo usa en ella.

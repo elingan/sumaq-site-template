@@ -79,8 +79,12 @@ así que la sección tiene que quedar bien también sin él.
 
 - **Reset y `sq-*` del kit**: los trae `@sumaq/site-kit/tokens.css`. No se redefinen. Las clases
   de las secciones son del sitio.
-- **Tokens del sitio**: `:root` en `global.css`. El kit espera al menos `--color-text`,
-  `--color-bg`, `--color-muted` y `--color-accent`.
+- **Tokens del sitio**: `:root` en `global.css`. Todo sitio define estos, con sus valores y con
+  estos nombres: `--color-bg`, `--color-text`, `--color-muted`, `--color-surface`,
+  `--color-border`, `--color-primary`, `--color-on-primary` (texto sobre el principal, contraste
+  de 4,5:1 o más), `--color-accent`, `--font-body`, `--font-heading` (no `--font-display`) y
+  `--radius`. Si el diseño usa otros nombres, estos apuntan a ellos con `var()`.
+- **Fuentes**: en la opción `fonts` de `astro.config.mjs`, que explica los tres pasos.
 - **Diseño**: `site.css`, CSS plano. Sin Tailwind ni DaisyUI.
 - **Código en inglés**: clases, custom properties, ids, keyframes, variables y funciones de JS y
   sus comentarios, aunque el sitio esté en alemán o en español (`.hero__line`, no `.hero__zeile`;
@@ -96,6 +100,20 @@ así que la sección tiene que quedar bien también sin él.
   las sílabas del idioma de la página; un titular escrito a mano usa `hyphenate(texto, lang)` de
   `@sumaq/site-kit/typography`. El guion automático solo no basta: Safari no lo aplica a palabras
   con mayúscula.
+
+## Página 404
+
+La pone el kit (`defineSumaqSite`), con el mismo diseño en todas las webs y el logo de Sumaq Site en
+el pie. Un sitio **no crea `src/pages/404.astro`** salvo que Eduardo lo pida; lo que hace es darle lo
+suyo:
+
+- los colores y las letras salen de los tokens de `:root`;
+- la marca es `src/ui/Brand.astro`, el mismo componente que usa la cabecera. Si el sitio cambia la
+  cabecera, la marca se cambia ahí y no dentro de la cabecera;
+- si el sitio tiene tema claro y oscuro (`data-theme`), el script que lo aplica va en un componente
+  que usan `Base.astro` y `Brand.astro`: la 404 no pasa por el `Base.astro` del sitio.
+
+Antes de publicar se mira `/404` en escritorio y en móvil, también con el texto al 120 %.
 
 ## Versiones y lockfile
 

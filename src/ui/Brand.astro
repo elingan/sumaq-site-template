@@ -1,0 +1,17 @@
+---
+/**
+ * La marca del sitio: el logo y el nombre, sin enlace. Es la única definición:
+ * la pintan la cabecera (`src/layouts/Base.astro`, slot `brand-name`) y la
+ * página 404 común del kit, que busca este fichero por su ruta. El enlace a la
+ * portada lo pone quien la usa.
+ *
+ * Si el logo ya lleva el nombre escrito, quita el `<span>`.
+ */
+import { Media } from '@sumaq/site-kit';
+import defaults from '../../content/index.json';
+
+const { header } = defaults;
+---
+
+<Media src={header.logo} alt="" class="brand__logo" width={320} loading="eager" />
+<span class="brand__name">{header.brandName}</span>
