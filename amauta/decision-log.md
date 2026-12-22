@@ -120,3 +120,15 @@ El porqué del kit de átomos está en `sumaq-packages` `amauta/decision-log.md`
   dominio derivado del nombre del repo) y duplicaba `AGENTS.md`.
 - **Sustituye a:** —
 - **Fuente:** auditoría de documentación del 18 nov 2026.
+
+## 2026-12-22 · La plantilla trae lo que necesita la 404 común
+
+- **Decisión:** `src/ui/Brand.astro` es la única definición de la marca y la usan la cabecera y la
+  404 del kit. `:root` define también `--color-primary` y `--color-on-primary`, y `AGENTS.md` fija
+  los nombres de los tokens, cómo se declara una fuente y que un sitio no crea su propia 404.
+- **Motivo:** al llevar la 404 a las webs publicadas hubo que añadir a mano la marca, los colores o
+  la letra de los títulos, porque cada sitio los llamaba de otra forma y nada avisaba.
+- **También:** el logo de muestra pasa a ser solo el símbolo, y el nombre sale de `brandName`. El
+  anterior llevaba la mitad derecha vacía y en la 404 se veía descentrado.
+- **Sustituye a:** `header.logo` pasado al kit desde `src/layouts/Base.astro`.
+- **Fuente:** Eduardo, 22 dic 2026.

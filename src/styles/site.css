@@ -55,8 +55,8 @@
 }
 
 .sq-btn--primary {
-	background: var(--color-accent);
-	color: #fff;
+	background: var(--color-primary);
+	color: var(--color-on-primary);
 }
 
 .sq-btn--ghost {
@@ -103,15 +103,23 @@
 	text-decoration: none;
 }
 
-.sq-logo__image {
-	display: block;
-	width: auto;
-	height: 2.5rem;
+.sq-logo__name {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.75rem;
 }
 
-.sq-logo--footer .sq-logo__image {
-	height: 2.25rem;
-	filter: brightness(0) invert(1);
+/* La marca (`src/ui/Brand.astro`): igual en la cabecera y en la 404. */
+.brand__logo {
+	display: block;
+	width: auto;
+	height: 2rem;
+}
+
+.brand__name {
+	font-family: var(--font-heading);
+	font-size: 1.125rem;
+	font-weight: 600;
 }
 
 .sq-nav__toggle {

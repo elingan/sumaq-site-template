@@ -99,7 +99,7 @@ comunes (lista en el README del kit).
 │   ├── layouts/Base.astro  # Envuelve el Base del kit: CSS, cabecera y pie por defecto
 │   ├── pages/              # Composición de secciones y robots.txt
 │   ├── sections/           # Hero, Services, Contact
-│   ├── ui/                 # Envoltorios opcionales de átomos (ver su README)
+│   ├── ui/                 # Brand.astro (marca de la cabecera y la 404) y envoltorios de átomos
 │   └── styles/
 │       ├── global.css      # Tokens del kit + tokens del sitio
 │       └── site.css        # El diseño
@@ -144,6 +144,12 @@ Van en `media/`, en la raíz, **no en `public/`**: ahí Astro les pone hash de c
 Por eso la cadena `/media/…` del contenido es una clave y no una URL, y se pinta siempre con
 `<Media>` del kit. Los adjuntos que no son imagen van a `public/files/`, que sí conserva la URL.
 El detalle está en el README del kit, § Imágenes.
+
+## Página 404
+
+`defineSumaqSite()` genera `/404` en todos los sitios: mismo diseño, con los colores, las letras y la
+marca (`src/ui/Brand.astro`) de cada uno. No hay fichero que copiar. Lo que aporta cada sitio está en
+[`AGENTS.md`](AGENTS.md#página-404) y el detalle, en el README del kit.
 
 ## Versiones
 

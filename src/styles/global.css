@@ -10,15 +10,22 @@
 @import './site.css';
 
 :root {
-	/* Color — lo único que el kit espera encontrar definido. */
+	/*
+	 * Color y letra: el contrato con el kit. Se cambian los valores, no los
+	 * nombres, y no se quita ninguno: los lee también la página 404 común, que sin
+	 * ellos sale con colores de respaldo. `--color-on-primary` es el texto sobre
+	 * `--color-primary` (contraste de 4,5:1 o más).
+	 */
 	--color-text: #1c1a17;
 	--color-muted: #6b645c;
 	--color-bg: #ffffff;
 	--color-surface: #f6f3ef;
+	--color-primary: #7a6a52;
+	--color-on-primary: #ffffff;
 	--color-accent: #7a6a52;
 	--color-border: #e4ded6;
 
-	/* Tipografía */
+	/* Tipografía: textos y títulos. Una fuente propia se declara en `astro.config.mjs`. */
 	--font-body: system-ui, -apple-system, 'Segoe UI', sans-serif;
 	--font-heading: var(--font-body);
 
