@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Legal from '../sections/Legal.astro';
+import data from '../../content/datenschutz.json';
+---
+
+<Base seo={data.seo}>
+	<Legal {...data.content} />
+</Base>

@@ -1,0 +1,39 @@
+label: Datenschutzerklärung
+description: "Pflichtseite. Was mit [fehlt: …] markiert ist, muss vor der Veröffentlichung ergänzt werden."
+route: /datenschutz
+group: legal
+order: 21
+
+seo:
+  label: SEO
+  fields:
+    - name: lang
+      label: Sprache
+      type: string
+      required: true
+    - name: siteName
+      label: Website-Name
+      type: string
+      required: true
+    - name: title
+      label: Titel
+      type: string
+      required: true
+    - name: description
+      label: Beschreibung
+      type: text
+      required: true
+
+content:
+  label: Inhalt
+  fields:
+    - name: title
+      label: Titel
+      type: string
+      required: true
+    - name: body
+      label: Text
+      type: rich-text
+      required: true
+      options:
+        format: markdown

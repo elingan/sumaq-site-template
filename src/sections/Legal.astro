@@ -1,0 +1,22 @@
+---
+/**
+ * Texto legal (Impressum, Datenschutz y, si el sitio las necesita, AGB): un título
+ * y un cuerpo en Markdown que se edita en el CMS. La misma sección para todas.
+ */
+import { Section, Heading, Prose, cmsKey } from '@sumaq/site-kit';
+
+interface Props {
+	title: string;
+	body: string;
+	section?: string;
+}
+
+const { title, body, section = 'content' } = Astro.props;
+---
+
+<Section name="legal" cms={section}>
+	<div class="legal">
+		<Heading as="h1" class="legal__title" title={title} cms={cmsKey(section, 'title')} fit />
+		<Prose as="article" body={body} cms={cmsKey(section, 'body')} />
+	</div>
+</Section>

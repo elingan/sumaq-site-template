@@ -67,6 +67,21 @@ Se usa `ContactForm` del kit, con los textos en un campo `form` del schema (el d
 de destino en el sitio. El componente no emite nada si el build no recibe el origen de `sumaq-app`,
 así que la sección tiene que quedar bien también sin él.
 
+## Textos legales
+
+- **Impressum y Datenschutz van siempre.** El texto del Datenschutz describe nuestros servidores, el
+  formulario y la estadística: es el mismo en todos los sitios y solo cambian los datos de contacto.
+  No se reescribe ni se resume en un sitio; si está mal, se corrige en la plantilla y en `sumaq-app`
+  (`src/lib/onboarding/flow/markets/at-privacy.ts`), que lleva el mismo texto.
+- El Impressum depende de la profesión. Si el sitio viene del cuestionario, se usa el texto que trae
+  (`legal.documents` del payload). No se inventan datos: lo que falte queda como `[fehlt: …]`.
+- Un sitio no pasa a su dominio mientras quede un `[fehlt: …]` o un `TODO` en estas páginas: lo
+  comprueba `sumaq-app` al activar el dominio.
+- Los campos son editables; no llevan `readonly`. La responsabilidad del contenido es del titular.
+- **AGB**, solo si el sitio vende o alquila algo y el titular da el texto: `schema/page.agb.yaml`,
+  `content/agb.json` y `src/pages/agb.astro`, copiados de los de Impressum, y su enlace en
+  `footer.legalLinks`.
+
 ## Imágenes
 
 - `media/` en la raíz, **nunca `public/media/`**: fuera de `public/` es donde Astro las procesa.

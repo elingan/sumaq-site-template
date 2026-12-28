@@ -86,10 +86,14 @@ comunes (lista en el README del kit).
 │   └── deploy.yml          # Publicación. Idéntico en todos los sitios, no se toca
 ├── schema/                 # Contrato del contenido
 │   ├── page.index.yaml
-│   └── page.profile.yaml
+│   ├── page.profile.yaml
+│   ├── page.impressum.yaml
+│   └── page.datenschutz.yaml
 ├── content/                # Contenido editable
 │   ├── index.json
-│   └── profile.json
+│   ├── profile.json
+│   ├── impressum.json
+│   └── datenschutz.json
 ├── media/                  # Imágenes: Astro las procesa
 │   ├── logo.svg
 │   └── manifest.json       # lo escribe el CMS
@@ -98,7 +102,7 @@ comunes (lista en el README del kit).
 ├── src/
 │   ├── layouts/Base.astro  # Envuelve el Base del kit: CSS, cabecera y pie por defecto
 │   ├── pages/              # Composición de secciones y robots.txt
-│   ├── sections/           # Hero, Services, Contact
+│   ├── sections/           # Hero, Services, Contact, Legal
 │   ├── ui/                 # Brand.astro (marca de la cabecera y la 404) y envoltorios de átomos
 │   └── styles/
 │       ├── global.css      # Tokens del kit + tokens del sitio
@@ -125,6 +129,14 @@ El formulario **solo se publica si el admin lo tiene activado en `sumaq-app`**: 
 entonces `SITE_FORMS_ORIGIN` en el repositorio y el siguiente build lo pinta. Sin esa variable el
 componente no emite nada y la sección se queda en la tarjeta. Los envíos van a `sumaq-app`; el
 sitio no conoce ningún correo.
+
+## Páginas legales
+
+La plantilla trae `/impressum` y `/datenschutz`, que todo sitio publicado necesita. Son páginas
+normales del contenido (`content.title` y `content.body` en Markdown, `group: legal`), editables en el
+CMS, y las pinta la misma sección, `src/sections/Legal.astro`. Lo que falta por rellenar va marcado
+`[fehlt: …]`. No hay AGB: solo las añade el sitio que las necesite. Las reglas están en
+[`AGENTS.md`](AGENTS.md#textos-legales).
 
 ## Idiomas
 
