@@ -4,6 +4,7 @@
  * y un cuerpo en Markdown que se edita en el CMS. La misma sección para todas.
  */
 import { Section, Heading, Prose, cmsKey } from '@sumaq/site-kit';
+import { hyphenateHeadings } from '../lib/legal-headings';
 
 interface Props {
 	title: string;
@@ -12,11 +13,13 @@ interface Props {
 }
 
 const { title, body, section = 'content' } = Astro.props;
+// El mismo idioma por defecto que en `astro.config.mjs`.
+const language = Astro.currentLocale ?? process.env.SITE_LOCALE ?? 'de';
 ---
 
 <Section name="legal" cms={section}>
 	<div class="legal">
 		<Heading as="h1" class="legal__title" title={title} cms={cmsKey(section, 'title')} fit />
-		<Prose as="article" body={body} cms={cmsKey(section, 'body')} />
+		<Prose as="article" body={hyphenateHeadings(body, language)} cms={cmsKey(section, 'body')} />
 	</div>
 </Section>
