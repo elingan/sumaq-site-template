@@ -132,3 +132,14 @@ El porqué del kit de átomos está en `sumaq-packages` `amauta/decision-log.md`
   anterior llevaba la mitad derecha vacía y en la 404 se veía descentrado.
 - **Sustituye a:** `header.logo` pasado al kit desde `src/layouts/Base.astro`.
 - **Fuente:** Eduardo, 22 dic 2026.
+
+## 2026-12-28 · Impressum y Datenschutz vienen con la plantilla
+
+- **Decisión:** la plantilla trae las dos páginas legales con su schema y una sección común
+  (`src/sections/Legal.astro`). El Datenschutz es un texto único que describe la infraestructura real
+  (registro de accesos de 14 días, formulario, Ñahui, OVHcloud y Proton); lo pendiente se marca
+  `[fehlt: …]`. Las AGB no van en la plantilla.
+- **Motivo:** el pie enlazaba a `/impressum` y `/datenschutz`, que no existían, y cada sitio acababa
+  con un «TODO» o con un texto distinto.
+- **Sustituye a:** —
+- **Fuente:** Eduardo, 28 dic 2026. Textos sin revisar por un abogado.

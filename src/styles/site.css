@@ -344,6 +344,40 @@
 	color: var(--color-accent);
 }
 
+/* --------------------------------------------------------- textos legales -- */
+
+.legal {
+	max-width: 44rem;
+	/* The title's fit size is measured against this column. */
+	container-type: inline-size;
+}
+
+.legal__title {
+	font-family: var(--font-heading);
+	--fit-max: clamp(1.75rem, 4vw, 2.5rem);
+	line-height: 1.2;
+	margin-bottom: var(--space-md);
+}
+
+.legal h2 {
+	margin-top: var(--space-md);
+	margin-bottom: var(--space-xs);
+	font-size: 1.25rem;
+}
+
+.legal p + p,
+.legal ul {
+	margin-top: var(--space-xs);
+}
+
+.legal ul {
+	padding-left: 1.25rem;
+}
+
+.legal a {
+	color: var(--color-accent);
+}
+
 /* ------------------------------------------------- formulario de contacto -- */
 /* `ContactForm` del kit. Solo existe si el formulario está activado en Sumaq. */
 .sq-form {
