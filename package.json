@@ -6,7 +6,7 @@
   "engines": {
     "node": ">=24"
   },
-  "packageManager": "pnpm@11.22.0",
+  "packageManager": "pnpm@12.31.0",
   "scripts": {
     "dev": "astro dev --host",
     "build": "astro build",
@@ -14,8 +14,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@sumaq/site-kit": "1.13.1",
-    "astro": "7.4.13",
+    "@sumaq/site-kit": "1.14.0",
+    "astro": "7.5.4",
     "sharp": "0.35.6"
   },
   "devDependencies": {
