@@ -186,8 +186,8 @@ importers:
   .:
     dependencies:
       '@sumaq/site-kit':
-        specifier: 1.14.0
-        version: 1.14.0(astro@7.5.4(@types/node@26.6.12)(yaml@2.9.1))(sharp@0.35.6(@types/node@26.6.12))
+        specifier: 1.14.1
+        version: 1.14.1(astro@7.5.4(@types/node@26.6.12)(yaml@2.9.1))(sharp@0.35.6(@types/node@26.6.12))
       astro:
         specifier: 7.5.4
         version: 7.5.4(@types/node@26.6.12)(yaml@2.9.1)
@@ -830,8 +830,8 @@ packages:
     resolution: {integrity: sha512-w0CqhZvHAIZC+6Qa6/UcA1WT8AsP0rxBDFZF6EdP95TutDHrYmBg2bo3oHdiuieJ2iBWQoHWMhiLlAwz2/RSXg==}
     engines: {node: '>=24'}
 
-  '@sumaq/site-kit@1.14.0':
-    resolution: {integrity: sha512-Tr2wdiGRVc52R/Bs6Iz1okCrg/1wRQd5ShM7phgixc3N4M0pLpqFs57Y6lEeVQd7k8KdSS3fK+/IGs2S1ZcO/w==}
+  '@sumaq/site-kit@1.14.1':
+    resolution: {integrity: sha512-Tf9jWhDGmOOemNs57HgmYCmW6u/KpislmLzcOxqfJzUqMRO8U8+FP68SjBBvDzwVGOzy265NMB/9PwHawQMagw==}
     engines: {node: '>=24'}
     hasBin: true
     peerDependencies:
@@ -2113,7 +2113,7 @@ snapshots:
     dependencies:
       yaml: 2.9.0
 
-  '@sumaq/site-kit@1.14.0(astro@7.5.4(@types/node@26.6.12)(yaml@2.9.1))(sharp@0.35.6(@types/node@26.6.12))':
+  '@sumaq/site-kit@1.14.1(astro@7.5.4(@types/node@26.6.12)(yaml@2.9.1))(sharp@0.35.6(@types/node@26.6.12))':
     dependencies:
       '@astrojs/sitemap': 3.7.8
       '@sumaq/cms-schema': 0.9.1
